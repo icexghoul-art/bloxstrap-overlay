@@ -1,3 +1,26 @@
 modules = ["dotnet-8.0"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Build Bloxstrap"
+
+[[workflows.workflow]]
+name = "Build Bloxstrap"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "echo \"Note: This is a Windows-only WPF application that cannot run on Linux/Replit.\" && echo \"Attempting to build project (may fail due to Windows-only dependencies)...\" && dotnet build Bloxstrap.sln || echo \"Build failed as expected - WPF requires Windows. Please build on Windows machine.\""
+
+[workflows.workflow.metadata]
+outputType = "console"

@@ -1,0 +1,58 @@
+<Window x:Class="Bloxstrap.UI.Elements.Overlay.GameOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Roblox Overlay"
+        Height="250" Width="400"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Left="50" Top="50">
+    <Border Background="#CC000000" CornerRadius="10" Padding="20" BorderBrush="#FF4CAF50" BorderThickness="2">
+        <StackPanel>
+            <TextBlock Text="Bloxstrap Game Overlay" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Game:" Foreground="#FFB0B0B0" Margin="0,5,10,5" FontSize="14"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding GameName}" Foreground="White" Margin="0,5" FontSize="14" TextWrapping="Wrap"/>
+                
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Server:" Foreground="#FFB0B0B0" Margin="0,5,10,5" FontSize="14"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ServerLocation}" Foreground="White" Margin="0,5" FontSize="14"/>
+                
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Session:" Foreground="#FFB0B0B0" Margin="0,5,10,5" FontSize="14"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SessionTime}" Foreground="White" Margin="0,5" FontSize="14"/>
+                
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Players:" Foreground="#FFB0B0B0" Margin="0,5,10,5" FontSize="14"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding PlayerCount}" Foreground="White" Margin="0,5" FontSize="14"/>
+            </Grid>
+            
+            <TextBlock Text="Press F7 to close" 
+                       FontSize="12" 
+                       Foreground="#FF888888" 
+                       HorizontalAlignment="Center"
+                       Margin="0,15,0,0"/>
+        </StackPanel>
+    </Border>
+</Window>
